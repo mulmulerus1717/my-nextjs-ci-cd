@@ -1,15 +1,23 @@
 
-image: node:22
-
 stages:
+  - test
   - build
+
+test_windows:
+  stage: test
+  tags:
+    - windows
+  script:
+    - echo "Testing Windows GitLab Runner"
+    - node --version
+    - npm --version
 
 build_application:
   stage: build
-
+  tags:
+    - windows
   script:
     - npm ci
     - npm run build
-
-  only:
-    - main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

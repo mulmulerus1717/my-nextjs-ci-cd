@@ -20,7 +20,7 @@ async function BlogPosts() {
 export default function BlogPage() {
   return (
     <div>
-      <h1>Blog Posts</h1>
+      <h1>All Blog Posts</h1>
 
       <Suspense fallback={<p>Loading blogs...</p>}>
         <BlogPosts />

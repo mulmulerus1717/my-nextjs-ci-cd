@@ -104,6 +104,7 @@ export async function updateUserController(request, id) {
 }
 
 
+
 export async function deleteUserController(id) {
     try {
         const result = await UserService.deleteUser(id);

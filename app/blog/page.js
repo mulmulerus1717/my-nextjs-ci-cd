@@ -1,14 +1,30 @@
-import Link from "next/link";
 
-export default async function blogPage(){
-    const data = await fetch('https://jsonplaceholder.typicode.com/posts');
-    const post = await data.json();
-    return <div>
-        <br></br><h1>Blog Post</h1><br></br>
-        <div className="m-10">{
-            post.map((blog)=>{
-                return <div><Link href={`/blog/${blog.id}`}><h1><b>{blog.title}</b></h1></Link><p>{blog.body}</p><br></br></div>
-            })
-        }</div>
-    </div>;
+import { Suspense } from "react";
+
+async function BlogPosts() {
+  const response = await fetch(
+    "https://jsonplaceholder.typicode.com/posts"
+  );
+
+  const posts = await response.json();
+
+  return (
+    <div>
+      {posts.map((post) => (
+        <h2 key={post.id}>{post.title}</h2>
+      ))}
+    </div>
+  );
+}
+
+export default function BlogPage() {
+  return (
+    <div>
+      <h1>Blog Posts</h1>
+
+      <Suspense fallback={<p>Loading blogs...</p>}>
+        <BlogPosts />
+      </Suspense>
+    </div>
+  );
 }
